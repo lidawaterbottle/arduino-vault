@@ -1,0 +1,88 @@
+[
+    {
+        "id": "62fd59b83f1dae3c",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d8bff4b5c1f79bee",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM7",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "70356681d7745652",
+        "type": "serial in",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "serial": "d8bff4b5c1f79bee",
+        "x": 190,
+        "y": 200,
+        "wires": [
+            [
+                "ed9163024d18abdf"
+            ]
+        ]
+    },
+    {
+        "id": "d37e5981a85c156e",
+        "type": "debug",
+        "z": "62fd59b83f1dae3c",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ed9163024d18abdf",
+        "type": "function",
+        "z": "62fd59b83f1dae3c",
+        "name": "validate and parse",
+        "func": "// Expected line: D:34;L:460;T:0;S:LOCKED;F:0;A:0\nconst re = /^D:(\\d{1,4});L:(\\d{1,4});T:([01]);S:(LOCKED|OPEN|LOCKOUT);F:(\\d{1,2});A:([01])$/;\n\nconst m = re.exec(String(msg.payload).trim());\nif (!m) return null;                 // malformed line: ignore it\n\nconst lightRaw = parseInt(m[2], 10);\nif (lightRaw > 1023) return null;    // impossible 10-bit value: ignore\n\nmsg.payload = {\n    distance: parseInt(m[1], 10),                    // cm, 0 = no echo\n    lightRaw: lightRaw,                              // 0-1023 (10-bit ADC)\n    lightPct: Math.round(lightRaw / 1023 * 100),     // converted to percent\n    tilt: parseInt(m[3], 10),\n    state: m[4],\n    fails: parseInt(m[5], 10),\n    alarm: m[6] === \"1\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 200,
+        "wires": [
+            [
+                "d37e5981a85c156e"
+            ]
+        ]
+    },
+    {
+        "id": "944cde0f8d24b518",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3"
+        }
+    }
+]
