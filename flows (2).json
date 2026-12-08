@@ -1,0 +1,760 @@
+[
+    {
+        "id": "62fd59b83f1dae3c",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d8bff4b5c1f79bee",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM7",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "b922368a167beb21",
+        "type": "ui_tab",
+        "name": "Live",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "165177d20917b30b",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "16a439e150459602",
+        "type": "ui_group",
+        "name": "Sensors",
+        "tab": "b922368a167beb21",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "402100fcb705e322",
+        "type": "ui_tab",
+        "name": "Statistics",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "e324964aea46aca5",
+        "type": "ui_group",
+        "name": "Insights",
+        "tab": "402100fcb705e322",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "70356681d7745652",
+        "type": "serial in",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "serial": "d8bff4b5c1f79bee",
+        "x": 190,
+        "y": 200,
+        "wires": [
+            [
+                "ed9163024d18abdf"
+            ]
+        ]
+    },
+    {
+        "id": "d37e5981a85c156e",
+        "type": "debug",
+        "z": "62fd59b83f1dae3c",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ed9163024d18abdf",
+        "type": "function",
+        "z": "62fd59b83f1dae3c",
+        "name": "validate and parse",
+        "func": "// Expected line: D:34;L:460;T:0;S:LOCKED;F:0;A:0\nconst re = /^D:(\\d{1,4});L:(\\d{1,4});T:([01]);S:(LOCKED|OPEN|LOCKOUT);F:(\\d{1,2});A:([01])$/;\n\nconst m = re.exec(String(msg.payload).trim());\nif (!m) return null;                 // malformed line: ignore it\n\nconst lightRaw = parseInt(m[2], 10);\nif (lightRaw > 1023) return null;    // impossible 10-bit value: ignore\n\nmsg.payload = {\n    distance: parseInt(m[1], 10),                    // cm, 0 = no echo\n    lightRaw: lightRaw,                              // 0-1023 (10-bit ADC)\n    lightPct: Math.round(lightRaw / 1023 * 100),     // converted to percent\n    tilt: parseInt(m[3], 10),\n    state: m[4],\n    fails: parseInt(m[5], 10),\n    alarm: m[6] === \"1\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 200,
+        "wires": [
+            [
+                "d37e5981a85c156e",
+                "d806e80a2e23dae2",
+                "c86c9a3c530fb9e1",
+                "31a5445e8e0d3eed",
+                "3701cc6a6ef0f6a8"
+            ]
+        ]
+    },
+    {
+        "id": "d806e80a2e23dae2",
+        "type": "function",
+        "z": "62fd59b83f1dae3c",
+        "name": "split values",
+        "func": "const p = msg.payload;\nreturn [\n    { payload: p.lightRaw },   // output 1: light (chart + gauge)\n    { payload: p.distance },   // output 2: distance gauge\n    { payload: p.state }       // output 3: lock status text\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 320,
+        "wires": [
+            [
+                "bcbaa2de2dcaf42b",
+                "cea8ad1c26e2f1f2"
+            ],
+            [
+                "2ac4e70ea764e4aa"
+            ],
+            [
+                "c562e8944fbf4983"
+            ]
+        ]
+    },
+    {
+        "id": "bcbaa2de2dcaf42b",
+        "type": "ui_chart",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "group": "16a439e150459602",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "label": "Light (raw 0-1023)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 830,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cea8ad1c26e2f1f2",
+        "type": "ui_gauge",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "group": "16a439e150459602",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Light",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "1023",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 790,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "2ac4e70ea764e4aa",
+        "type": "ui_gauge",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "group": "16a439e150459602",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Distance (cm)",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "200",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 820,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "c562e8944fbf4983",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "16a439e150459602",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Vault status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 810,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "c86c9a3c530fb9e1",
+        "type": "function",
+        "z": "62fd59b83f1dae3c",
+        "name": "stats",
+        "func": "const p = msg.payload;\nlet hist = context.get('hist') || [];\nhist.push(p.lightRaw);\nif (hist.length > 50) hist.shift();     // last 50 readings (about 10 s)\ncontext.set('hist', hist);\n\nconst min = Math.min(...hist);\nconst max = Math.max(...hist);\nconst avg = Math.round(hist.reduce((a, b) => a + b, 0) / hist.length);\n\nreturn [\n  { payload: min },\n  { payload: max },\n  { payload: avg },\n  { payload: p.lightRaw + \" raw = \" + p.lightPct + \" %\" }\n];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 480,
+        "wires": [
+            [
+                "714b02e00fd07a8a"
+            ],
+            [
+                "5da32b3dbcd4f11e"
+            ],
+            [
+                "cd071b9db9a81594"
+            ],
+            [
+                "36b4c1681dd23fbb"
+            ]
+        ]
+    },
+    {
+        "id": "714b02e00fd07a8a",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "16a439e150459602",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light min (last 50)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 790,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "5da32b3dbcd4f11e",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "16a439e150459602",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light max (last 50)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 790,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "cd071b9db9a81594",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "16a439e150459602",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light average (last 50)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 800,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "36b4c1681dd23fbb",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "16a439e150459602",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light raw vs converted",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 800,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "31a5445e8e0d3eed",
+        "type": "function",
+        "z": "62fd59b83f1dae3c",
+        "name": "alarm toast",
+        "func": "const p = msg.payload;\nconst was = context.get('was') || false;\ncontext.set('was', p.alarm);\n\nif (p.alarm && !was) {            // only when the alarm just started\n    return { payload: \"ALARM: vault disturbed!\", topic: \"Vault\" };\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 660,
+        "wires": [
+            [
+                "3f8f20ef4b588788"
+            ]
+        ]
+    },
+    {
+        "id": "3f8f20ef4b588788",
+        "type": "ui_toast",
+        "z": "62fd59b83f1dae3c",
+        "position": "top right",
+        "displayTime": "5",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "",
+        "x": 790,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "3730dc4ef3a5f6cc",
+        "type": "ui_button",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "group": "16a439e150459602",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Lock vault",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "CMD:LOCK",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 260,
+        "y": 420,
+        "wires": [
+            [
+                "b139856dfb2e13e0"
+            ]
+        ]
+    },
+    {
+        "id": "e32d0e3abcb9942e",
+        "type": "ui_button",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "group": "16a439e150459602",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Unlock vault",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "CMD:UNLOCK",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 250,
+        "y": 480,
+        "wires": [
+            [
+                "b139856dfb2e13e0"
+            ]
+        ]
+    },
+    {
+        "id": "e9dcbf8edd2c8fb8",
+        "type": "ui_slider",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "label": "Light alarm threshold",
+        "tooltip": "",
+        "group": "16a439e150459602",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "1023",
+        "step": "10",
+        "className": "",
+        "x": 280,
+        "y": 540,
+        "wires": [
+            [
+                "b139856dfb2e13e0"
+            ]
+        ]
+    },
+    {
+        "id": "b139856dfb2e13e0",
+        "type": "function",
+        "z": "62fd59b83f1dae3c",
+        "name": "to serial",
+        "func": "// Slider sends a number -> turn it into a threshold command\nif (typeof msg.payload === \"number\") {\n    msg.payload = \"CMD:THR:\" + msg.payload;\n}\nmsg.payload = msg.payload + \"\\n\";   // the Arduino reads until the newline\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 260,
+        "y": 360,
+        "wires": [
+            [
+                "b2e990d74549bdc2"
+            ]
+        ]
+    },
+    {
+        "id": "b2e990d74549bdc2",
+        "type": "serial out",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "serial": "d8bff4b5c1f79bee",
+        "x": 290,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "3701cc6a6ef0f6a8",
+        "type": "function",
+        "z": "62fd59b83f1dae3c",
+        "name": "insights",
+        "func": "// Reset button sends topic \"reset\"\nif (msg.topic === \"reset\") {\n    context.set('hist', []);\n    context.set('events', 0);\n    context.set('was', false);\n    context.set('last', \"none yet\");\n    return [{ payload: \"→ stable\" }, { payload: 0 }, { payload: \"none yet\" }];\n}\n\nconst p = msg.payload;\n\n// Trend: compare the newest 10 readings with the 10 before them\nlet hist = context.get('hist') || [];\nhist.push(p.lightRaw);\nif (hist.length > 20) hist.shift();\ncontext.set('hist', hist);\n\nlet trend = \"→ stable\";\nif (hist.length === 20) {\n    const avg = a => a.reduce((x, y) => x + y, 0) / a.length;\n    const diff = avg(hist.slice(10)) - avg(hist.slice(0, 10));\n    if (diff > 15) trend = \"↑ rising\";\n    else if (diff < -15) trend = \"↓ falling\";\n}\n\n// Alarm events: count each time the alarm switches on\nlet events = context.get('events') || 0;\nlet last = context.get('last') || \"none yet\";\nconst was = context.get('was') || false;\nif (p.alarm && !was) {\n    events++;\n    last = new Date().toLocaleTimeString();\n}\ncontext.set('events', events);\ncontext.set('was', p.alarm);\ncontext.set('last', last);\n\nreturn [{ payload: trend }, { payload: events }, { payload: last }];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 720,
+        "wires": [
+            [
+                "302a35f0d01f497a"
+            ],
+            [
+                "d44403b122c08ad2"
+            ],
+            [
+                "5c035c44d3090eb8"
+            ]
+        ]
+    },
+    {
+        "id": "302a35f0d01f497a",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "e324964aea46aca5",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light trend",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 410,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "d44403b122c08ad2",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "e324964aea46aca5",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Alarm events",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 410,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "5c035c44d3090eb8",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "e324964aea46aca5",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Last alarm at",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 630,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "1dbc8cfd3ffb2079",
+        "type": "ui_button",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "group": "e324964aea46aca5",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset statistics",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "reset",
+        "topicType": "msg",
+        "x": 600,
+        "y": 780,
+        "wires": [
+            [
+                "3701cc6a6ef0f6a8",
+                "c86c9a3c530fb9e1"
+            ]
+        ]
+    },
+    {
+        "id": "8e50019ed83bc802",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
