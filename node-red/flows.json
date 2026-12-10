@@ -44,7 +44,8 @@
                 "default": "#0094CE",
                 "baseColor": "#0094CE",
                 "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
-                "edited": false
+                "edited": true,
+                "reset": false
             },
             "darkTheme": {
                 "default": "#097479",
@@ -143,6 +144,46 @@
         "className": ""
     },
     {
+        "id": "402100fcb705e322",
+        "type": "ui_tab",
+        "name": "Statistics",
+        "icon": "dashboard",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "e324964aea46aca5",
+        "type": "ui_group",
+        "name": "Insights",
+        "tab": "402100fcb705e322",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "de6b65330de8524b",
+        "type": "ui_tab",
+        "name": "Settings",
+        "icon": "dashboard",
+        "order": 3,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "52267bdd46d7fbef",
+        "type": "ui_group",
+        "name": "Controls",
+        "tab": "de6b65330de8524b",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
         "id": "70356681d7745652",
         "type": "serial in",
         "z": "62fd59b83f1dae3c",
@@ -191,7 +232,8 @@
                 "d37e5981a85c156e",
                 "d806e80a2e23dae2",
                 "c86c9a3c530fb9e1",
-                "31a5445e8e0d3eed"
+                "31a5445e8e0d3eed",
+                "3701cc6a6ef0f6a8"
             ]
         ]
     },
@@ -218,7 +260,8 @@
                 "2ac4e70ea764e4aa"
             ],
             [
-                "c562e8944fbf4983"
+                "c562e8944fbf4983",
+                "dfdecbfb12a6499b"
             ]
         ]
     },
@@ -376,7 +419,7 @@
         "id": "714b02e00fd07a8a",
         "type": "ui_text",
         "z": "62fd59b83f1dae3c",
-        "group": "16a439e150459602",
+        "group": "e324964aea46aca5",
         "order": 4,
         "width": 0,
         "height": 0,
@@ -397,7 +440,7 @@
         "id": "5da32b3dbcd4f11e",
         "type": "ui_text",
         "z": "62fd59b83f1dae3c",
-        "group": "16a439e150459602",
+        "group": "e324964aea46aca5",
         "order": 5,
         "width": 0,
         "height": 0,
@@ -418,7 +461,7 @@
         "id": "cd071b9db9a81594",
         "type": "ui_text",
         "z": "62fd59b83f1dae3c",
-        "group": "16a439e150459602",
+        "group": "e324964aea46aca5",
         "order": 6,
         "width": 0,
         "height": 0,
@@ -496,7 +539,259 @@
         "wires": []
     },
     {
-        "id": "b074ce523434fe69",
+        "id": "3730dc4ef3a5f6cc",
+        "type": "ui_button",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "group": "52267bdd46d7fbef",
+        "order": 8,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Lock vault",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "CMD:LOCK",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 120,
+        "y": 380,
+        "wires": [
+            [
+                "b139856dfb2e13e0"
+            ]
+        ]
+    },
+    {
+        "id": "e32d0e3abcb9942e",
+        "type": "ui_button",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "group": "52267bdd46d7fbef",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Unlock vault",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "CMD:UNLOCK",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 130,
+        "y": 440,
+        "wires": [
+            [
+                "b139856dfb2e13e0"
+            ]
+        ]
+    },
+    {
+        "id": "e9dcbf8edd2c8fb8",
+        "type": "ui_slider",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "label": "Light alarm threshold: {{value}}",
+        "tooltip": "",
+        "group": "52267bdd46d7fbef",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": 0,
+        "max": "1023",
+        "step": "10",
+        "className": "",
+        "x": 110,
+        "y": 500,
+        "wires": [
+            [
+                "b139856dfb2e13e0"
+            ]
+        ]
+    },
+    {
+        "id": "b139856dfb2e13e0",
+        "type": "function",
+        "z": "62fd59b83f1dae3c",
+        "name": "to serial",
+        "func": "// Slider sends a number -> turn it into a threshold command\nif (typeof msg.payload === \"number\") {\n    msg.payload = \"CMD:THR:\" + msg.payload;\n}\nmsg.payload = msg.payload + \"\\n\";   // the Arduino reads until the newline\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 120,
+        "y": 300,
+        "wires": [
+            [
+                "b2e990d74549bdc2"
+            ]
+        ]
+    },
+    {
+        "id": "b2e990d74549bdc2",
+        "type": "serial out",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "serial": "d8bff4b5c1f79bee",
+        "x": 290,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "3701cc6a6ef0f6a8",
+        "type": "function",
+        "z": "62fd59b83f1dae3c",
+        "name": "insights",
+        "func": "// Reset button sends topic \"reset\"\nif (msg.topic === \"reset\") {\n    context.set('hist', []);\n    context.set('events', 0);\n    context.set('was', false);\n    context.set('last', \"none yet\");\n    return [{ payload: \"→ stable\" }, { payload: 0 }, { payload: \"none yet\" }];\n}\n\nconst p = msg.payload;\n\n// Trend: compare the newest 10 readings with the 10 before them\nlet hist = context.get('hist') || [];\nhist.push(p.lightRaw);\nif (hist.length > 20) hist.shift();\ncontext.set('hist', hist);\n\nlet trend = \"→ stable\";\nif (hist.length === 20) {\n    const avg = a => a.reduce((x, y) => x + y, 0) / a.length;\n    const diff = avg(hist.slice(10)) - avg(hist.slice(0, 10));\n    if (diff > 15) trend = \"↑ rising\";\n    else if (diff < -15) trend = \"↓ falling\";\n}\n\n// Alarm events: count each time the alarm switches on\nlet events = context.get('events') || 0;\nlet last = context.get('last') || \"none yet\";\nconst was = context.get('was') || false;\nif (p.alarm && !was) {\n    events++;\n    last = new Date().toLocaleTimeString();\n}\ncontext.set('events', events);\ncontext.set('was', p.alarm);\ncontext.set('last', last);\n\nreturn [{ payload: trend }, { payload: events }, { payload: last }];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 160,
+        "y": 620,
+        "wires": [
+            [
+                "302a35f0d01f497a"
+            ],
+            [
+                "d44403b122c08ad2"
+            ],
+            [
+                "5c035c44d3090eb8"
+            ]
+        ]
+    },
+    {
+        "id": "302a35f0d01f497a",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "e324964aea46aca5",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Light trend",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 370,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "d44403b122c08ad2",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "e324964aea46aca5",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Alarm events",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 370,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "5c035c44d3090eb8",
+        "type": "ui_text",
+        "z": "62fd59b83f1dae3c",
+        "group": "e324964aea46aca5",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Last alarm at",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 370,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "1dbc8cfd3ffb2079",
+        "type": "ui_button",
+        "z": "62fd59b83f1dae3c",
+        "name": "",
+        "group": "e324964aea46aca5",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "Reset statistics",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "reset",
+        "payloadType": "str",
+        "topic": "reset",
+        "topicType": "msg",
+        "x": 320,
+        "y": 840,
+        "wires": [
+            [
+                "3701cc6a6ef0f6a8",
+                "c86c9a3c530fb9e1"
+            ]
+        ]
+    },
+    {
+        "id": "dfdecbfb12a6499b",
+        "type": "ui_template",
+        "z": "62fd59b83f1dae3c",
+        "group": "16a439e150459602",
+        "name": "vault card",
+        "order": 11,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n  .vault { padding: 18px; border-radius: 14px; text-align: center;\n           font-size: 26px; font-weight: bold; letter-spacing: 3px;\n           color: #fff; transition: background 0.4s; }\n  .vault.LOCKED  { background: #c0392b; }\n  .vault.OPEN    { background: #27ae60; }\n  .vault.LOCKOUT { background: #e67e22; }\n</style>\n\n<div class=\"vault\" ng-class=\"msg.payload\">{{msg.payload}}</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 760,
+        "y": 760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4499d346e3565057",
         "type": "global-config",
         "env": [],
         "modules": {
