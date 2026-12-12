@@ -64,7 +64,7 @@ Wiring diagram and photos are in `/docs`.
 
 ## How to run it
 1. Install the Arduino IDE and the **IRremote** library (4.x). Servo and LiquidCrystal are already included.
-2. Open `arduino/vault/vault.ino`, choose Arduino Uno and your port, and upload.
+2. Open `arduino/vault_fs/vault_fs.ino`, choose Arduino Uno and your port, and upload.
 3. Close the Serial Monitor, because Node-RED needs the port.
 4. Install Node-RED with these extra nodes: `node-red-dashboard` and `node-red-node-serialport`.
 5. Import `node-red/flows.json`, set your COM port in the serial node (mine is COM7, 9600 baud) and press Deploy.
